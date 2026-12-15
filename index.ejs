@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de personal</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <h1>Registro de personal</h1>
+
+  <form method="POST" action="/guardar">
+    <div class="grid">
+      <div>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" value="<%= datos.nombre %>" placeholder="Ej: Rosita Oleira Souza" required>
+      </div>
+
+      <div>
+        <label for="edad">Edad</label>
+        <input type="number" id="edad" name="edad" value="<%= datos.edad %>" placeholder="Ej: 22" min="0" max="120" required>
+      </div>
+
+      <div>
+        <label for="ciudad">Ciudad</label>
+        <input type="text" id="ciudad" name="ciudad" value="<%= datos.ciudad %>" placeholder="Ej: Babahoyo" required>
+      </div>
+
+      <div>
+        <label for="telefono">Teléfono</label>
+        <input type="text" id="telefono" name="telefono" value="<%= datos.telefono %>" placeholder="Ej: 0991234567" required>
+      </div>
+
+      <div>
+        <label for="sexo">Sexo</label>
+        <select id="sexo" name="sexo" required>
+          <option value="" <%= datos.sexo === "" ? "selected" : "" %>>-- Seleccionar --</option>
+          <option value="M" <%= datos.sexo === "M" ? "selected" : "" %>>M (Masculino)</option>
+          <option value="F" <%= datos.sexo === "F" ? "selected" : "" %>>F (Femenino)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<%= datos.email %>" placeholder="Ej: correo@ejemplo.com" required>
+      </div>
+
+      <div>
+        <label for="fechanac">Fecha de Nacimiento</label>
+        <input type="date" id="fechanac" name="fechanac" value="<%= datos.fechanac %>" required>
+      </div>
+
+      <div>
+        <label for="salario">Salario</label>
+        <input type="number" id="salario" name="salario" value="<%= datos.salario %>" placeholder="Ej: 1500.00" step="0.01" min="0" required>
+      </div>
+
+      <div>
+        <label for="profesion">Profesión</label>
+        <input type="text" id="profesion" name="profesion" value="<%= datos.profesion %>" placeholder="Ej: Ingeniero de Sistemas" required>
+      </div>
+    </div>
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (guardado) { %>
+    <p class="ok">¡Registro guardado en MariaDB!</p>
+  <% } %>
+
+  <h2>Personas guardadas</h2>
+
+  <% if (personas.length === 0) { %>
+    <p class="vacio">Todavía no hay personas guardadas.</p>
+  <% } else { %>
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <th>Sexo</th>
+            <th>Email</th>
+            <th>Fecha Nac.</th>
+            <th>Salario</th>
+            <th>Profesión</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% personas.forEach(function (p) { %>
+            <tr>
+              <td><%= p.codigo %></td>
+              <td><%= p.nombre %></td>
+              <td><%= p.edad %></td>
+              <td><%= p.ciudad %></td>
+              <td><%= p.telefono %></td>
+              <td><%= p.sexo %></td>
+              <td><%= p.email %></td>
+              <td><%= p.fechanac %></td>
+              <td>$<%= Number(p.salario).toFixed(2) %></td>
+              <td><%= p.profesion %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</body>
+</html>
